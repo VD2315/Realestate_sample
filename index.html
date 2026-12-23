@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHŪMI VISTA — India's Premier Land & Property Exchange</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Elegance) & Plus Jakarta Sans (Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bhumi: {
+              ivory: '#F9F8F5',
+              surface: '#FFFFFF',
+              sand: '#EFECE6',
+              border: '#E3DFD5',
+              charcoal: '#191C1B',
+              slate: '#545F59',
+              green: '#143828',
+              greenDark: '#0D241A',
+              greenLight: '#215A41',
+              gold: '#C2A26F',
+              goldLight: '#E8DCC4',
+              terracotta: '#A8573C',
+              badge: '#E8F1EC'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F9F8F5;
+      color: #191C1B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1C9BC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #143828;
+    }
+    /* Pulse badge */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-ring {
+      animation: pulse-ring 2.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-bhumi-ivory text-bhumi-charcoal selection:bg-bhumi-green selection:text-white">
+
+  <!-- Pitch Demo Banner -->
+  <div class="bg-bhumi-green text-white text-xs py-1.5 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+    <span class="uppercase tracking-widest text-[10px] bg-white/10 px-2 py-0.5 rounded">Startup Pitch Prototype</span>
+    <span>Demonstrating India's First Dual-Engine <strong>Residential &amp; Institutional Land Exchange</strong></span>
+  </div>
+
+  <!-- Global Header -->
+  <header class="sticky top-0 z-40 bg-bhumi-ivory/90 backdrop-blur-md border-b border-bhumi-border transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="w-10 h-10 rounded-lg bg-bhumi-green text-white flex items-center justify-center font-serif-title font-bold text-2xl shadow-sm">
+          भू
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif-title text-2xl font-bold tracking-tight text-bhumi-greenDark">BHŪMI</span>
+            <span class="text-xs uppercase font-bold tracking-widest text-bhumi-gold border-l border-bhumi-border pl-1.5">Vista</span>
+          </div>
+          <p class="text-[10px] text-bhumi-slate uppercase tracking-wider font-medium">Land &amp; Real Estate Exchange</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-item px-3 py-2 rounded-md text-bhumi-green font-semibold bg-bhumi-sand/70 transition">Home</button>
+        <button onclick="navigateTo('search', 'properties')" id="nav-buy" class="nav-item px-3 py-2 rounded-md text-bhumi-slate hover:text-bhumi-green transition">Buy Homes</button>
+        <button onclick="navigateTo('search', 'properties')" id="nav-rent" class="nav-item px-3 py-2 rounded-md text-bhumi-slate hover:text-bhumi-green transition">Rent</button>
+        
+        <!-- Distinctive Land Tab -->
+        <button onclick="navigateTo('search', 'land')" id="nav-land" class="nav-item px-3.5 py-1.5 rounded-full text-bhumi-greenDark bg-bhumi-gold/20 hover:bg-bhumi-gold/30 border border-bhumi-gold/40 transition flex items-center gap-1.5 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-bhumi-green"></span>
+          Land Discovery
+        </button>
+
+        <button onclick="navigateTo('requirements')" id="nav-requirements" class="nav-item px-3 py-2 rounded-md text-bhumi-slate hover:text-bhumi-green transition flex items-center gap-1">
+          <span>Land Requirements</span>
+          <span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-bhumi-terracotta text-white">Reverse</span>
+        </button>
+        
+        <button onclick="navigateTo('guides')" id="nav-guides" class="nav-item px-3 py-2 rounded-md text-bhumi-slate hover:text-bhumi-green transition">Due Diligence Guides</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="openPostModal()" class="hidden sm:inline-flex items-center gap-2 bg-bhumi-green hover:bg-bhumi-greenDark text-white text-xs uppercase tracking-wider font-semibold px-4 py-2.5 rounded-md shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 text-bhumi-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Post Land / Property
+        </button>
+        <button onclick="showToast('Saved items loaded (2 shortlisted parcels)')" class="p-2.5 rounded-md border border-bhumi-border text-bhumi-slate hover:text-bhumi-green hover:bg-bhumi-sand/40 relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bhumi-terracotta"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div class="flex md:hidden overflow-x-auto px-4 py-2 bg-bhumi-sand/30 border-t border-bhumi-border text-xs gap-2 no-scrollbar">
+      <button onclick="navigateTo('home')" class="whitespace-nowrap px-3 py-1 rounded-full bg-bhumi-green text-white">Home</button>
+      <button onclick="navigateTo('search', 'properties')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white text-bhumi-charcoal">Homes</button>
+      <button onclick="navigateTo('search', 'land')" class="whitespace-nowrap px-3 py-1 rounded-full bg-bhumi-gold/30 text-bhumi-green font-semibold">Land Parcels</button>
+      <button onclick="navigateTo('requirements')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white text-bhumi-charcoal">Buyer Demands</button>
+      <button onclick="navigateTo('guides')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white text-bhumi-charcoal">Guides</button>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-bhumi-greenDark text-white px-5 py-3.5 rounded-lg shadow-2xl border border-bhumi-gold/40">
+    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">✓</div>
+    <span id="toast-text" class="text-sm font-medium">Notification message</span>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER (DYNAMIC VIEWS) -->
+  <main class="flex-grow">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: HOME PAGE -->
+    <!-- ========================================== -->
+    <section id="view-home" class="view-panel block">
+      
+      <!-- HERO SECTION -->
+      <div class="relative bg-gradient-to-b from-bhumi-sand/40 via-bhumi-ivory to-bhumi-ivory pt-12 pb-20 border-b border-bhumi-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bhumi-green/10 text-bhumi-green text-xs font-semibold uppercase tracking-wider mb-4 border border-bhumi-green/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-bhumi-green"></span>
+              Institutional &amp; Retail Land-First Portal
+            </div>
+            <h1 class="font-serif-title text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-bhumi-greenDark leading-[1.08]">
+              Property. Land. Opportunity.
+            </h1>
+            <p class="mt-4 text-base sm:text-xl text-bhumi-slate font-normal max-w-2xl mx-auto leading-relaxed">
+              Discover homes, registered agricultural plots, industrial corridors, and verified land acquisition opportunities across India.
+            </p>
+          </div>
+
+          <!-- UNIFIED SEARCH CARD -->
+          <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-bhumi-border p-4 sm:p-6 relative">
+            <!-- Tabs -->
+            <div class="flex items-center justify-between border-b border-bhumi-border pb-3 mb-4">
+              <div class="flex space-x-2 sm:space-x-4">
+                <button onclick="switchSearchTab(this, 'BUY')" class="hero-tab-btn active font-semibold text-sm sm:text-base text-bhumi-green border-b-2 border-bhumi-green pb-2">BUY</button>
+                <button onclick="switchSearchTab(this, 'RENT')" class="hero-tab-btn font-medium text-sm sm:text-base text-bhumi-slate hover:text-bhumi-green pb-2">RENT</button>
+                <button onclick="switchSearchTab(this, 'LAND')" class="hero-tab-btn font-semibold text-sm sm:text-base text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-t pb-2 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  LAND &amp; PLOTS
+                </button>
+                <button onclick="switchSearchTab(this, 'PROJECTS')" class="hero-tab-btn font-medium text-sm sm:text-base text-bhumi-slate hover:text-bhumi-green pb-2">PROJECTS</button>
+              </div>
+              <span class="hidden sm:inline-block text-xs text-bhumi-slate bg-bhumi-sand px-2.5 py-1 rounded-full">
+                7,400+ Verified Records
+              </span>
+            </div>
+
+            <!-- Input Fields -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-6 relative">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-bhumi-slate mb-1">Location or Corridor</label>
+                <div class="relative flex items-center">
+                  <svg class="w-5 h-5 absolute left-3 text-bhumi-slate/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <input id="hero-search-input" type="text" value="Sriperumbudur, Tamil Nadu" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-bhumi-ivory/60 border border-bhumi-border focus:border-bhumi-green focus:bg-white text-sm focus:outline-none transition" placeholder="Search city, locality, project, or village..." />
+                </div>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-bhumi-slate mb-1">Asset Category</label>
+                <select id="hero-asset-type" class="w-full py-2.5 px-3 rounded-lg bg-bhumi-ivory/60 border border-bhumi-border focus:border-bhumi-green focus:bg-white text-sm focus:outline-none transition">
+                  <option value="all">All Asset Types</option>
+                  <option value="industrial_land" selected>Industrial Land</option>
+                  <option value="agricultural_land">Agricultural Land</option>
+                  <option value="villa">Luxury Villas</option>
+                  <option value="apartment">Residential Apartments</option>
+                  <option value="commercial">Commercial Property</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3 flex items-end gap-2 pt-2 md:pt-0">
+                <button onclick="handleHeroSearch()" class="flex-1 bg-bhumi-green hover:bg-bhumi-greenDark text-white py-3 px-4 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  Search
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Map CTA & Trend tags -->
+            <div class="mt-4 pt-3 border-t border-bhumi-border/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-bhumi-slate font-medium">High Demand Corridors:</span>
+                <span onclick="setQuickSearch('Sriperumbudur')" class="cursor-pointer bg-bhumi-sand px-2 py-0.5 rounded text-bhumi-green hover:bg-bhumi-gold/30 transition">Sriperumbudur–Oragadam</span>
+                <span onclick="setQuickSearch('OMR Chennai')" class="cursor-pointer bg-bhumi-sand px-2 py-0.5 rounded text-bhumi-green hover:bg-bhumi-gold/30 transition">OMR Tech Belt</span>
+                <span onclick="setQuickSearch('Pollachi')" class="cursor-pointer bg-bhumi-sand px-2 py-0.5 rounded text-bhumi-green hover:bg-bhumi-gold/30 transition">Pollachi Agro</span>
+                <span onclick="setQuickSearch('Devenahalli')" class="cursor-pointer bg-bhumi-sand px-2 py-0.5 rounded text-bhumi-green hover:bg-bhumi-gold/30 transition">Devanahalli North BLR</span>
+              </div>
+              
+              <button onclick="navigateTo('search', 'land')" class="inline-flex items-center gap-1.5 text-bhumi-green hover:text-bhumi-greenLight font-semibold group">
+                <span>Explore on Interactive Map</span>
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A2 2 0 013 15.485V5.515a2 2 0 011.553-1.957L9 2m0 18l6 3m-6-3V2m6 21l5.447-2.724A2 2 0 0021 18.485V8.515a2 2 0 00-1.553-1.957L15 5m0 18V5m0 0L9 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CATEGORY CARDS -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-bhumi-greenDark">Explore by Asset Class</h2>
+            <p class="text-sm text-bhumi-slate mt-1">From suburban apartments to 100-acre industrial developments</p>
+          </div>
+          <span class="text-xs uppercase tracking-wider text-bhumi-slate font-semibold">Unified Discovery</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          
+          <!-- Category 1 -->
+          <div onclick="navigateTo('search', 'properties')" class="group bg-white p-4 rounded-xl border border-bhumi-border hover:border-bhumi-green hover:shadow-md transition cursor-pointer flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-bhumi-sand flex items-center justify-center text-bhumi-green mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-charcoal group-hover:text-bhumi-green">Apartments</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">3,240 Units</span>
+          </div>
+
+          <!-- Category 2 -->
+          <div onclick="navigateTo('search', 'properties')" class="group bg-white p-4 rounded-xl border border-bhumi-border hover:border-bhumi-green hover:shadow-md transition cursor-pointer flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-bhumi-sand flex items-center justify-center text-bhumi-green mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-charcoal group-hover:text-bhumi-green">Villas</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">890 Gated Homes</span>
+          </div>
+
+          <!-- Category 3 -->
+          <div onclick="navigateTo('search', 'land')" class="group bg-white p-4 rounded-xl border border-bhumi-border hover:border-bhumi-green hover:shadow-md transition cursor-pointer flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-bhumi-sand flex items-center justify-center text-bhumi-green mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A2 2 0 013 15.485V5.515a2 2 0 011.553-1.957L9 2m0 18l6 3m-6-3V2m6 21l5.447-2.724A2 2 0 0021 18.485V8.515a2 2 0 00-1.553-1.957L15 5m0 18V5m0 0L9 2"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-charcoal group-hover:text-bhumi-green">Residential Plots</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">DTCP / CMDA</span>
+          </div>
+
+          <!-- Category 4: Highlighted Land -->
+          <div onclick="navigateTo('search', 'land')" class="group bg-bhumi-green/5 p-4 rounded-xl border-2 border-bhumi-green/30 hover:border-bhumi-green hover:shadow-md transition cursor-pointer flex flex-col items-center text-center relative">
+            <span class="absolute -top-2 px-1.5 py-0.2 bg-emerald-700 text-white text-[9px] rounded font-semibold uppercase tracking-wider">High Yield</span>
+            <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-bhumi-green mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-green group-hover:text-bhumi-greenDark">Agricultural Land</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">Water &amp; Soil Tested</span>
+          </div>
+
+          <!-- Category 5 -->
+          <div onclick="navigateTo('search', 'properties')" class="group bg-white p-4 rounded-xl border border-bhumi-border hover:border-bhumi-green hover:shadow-md transition cursor-pointer flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-bhumi-sand flex items-center justify-center text-bhumi-green mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-charcoal group-hover:text-bhumi-green">Commercial</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">Retail &amp; Tech Parks</span>
+          </div>
+
+          <!-- Category 6: Highlighted Land -->
+          <div onclick="navigateTo('search', 'land')" class="group bg-bhumi-gold/10 p-4 rounded-xl border-2 border-bhumi-gold/40 hover:border-bhumi-gold hover:shadow-md transition cursor-pointer flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-bhumi-gold/30 flex items-center justify-center text-bhumi-greenDark mb-3 group-hover:bg-bhumi-green group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="font-semibold text-sm text-bhumi-charcoal group-hover:text-bhumi-green">Industrial Land</h3>
+            <span class="text-[11px] text-bhumi-slate mt-0.5">SIPCOT &amp; Expressways</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FEATURED PROPERTIES (4 Premium Cards) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+          <div>
+            <span class="text-xs uppercase tracking-widest font-semibold text-bhumi-gold">Urban Living Collection</span>
+            <h2 class="font-serif-title text-3xl font-bold text-bhumi-greenDark">Featured Properties</h2>
+            <p class="text-sm text-bhumi-slate">Hand-vetted residential estates with clear RERA verification</p>
+          </div>
+          <button onclick="navigateTo('search', 'properties')" class="text-sm font-semibold text-bhumi-green hover:underline flex items-center gap-1 self-start sm:self-auto">
+            View all 420+ homes →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Property Card 1 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-bhumi-border shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Velachery Apartment" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/143828/FFFFFF?text=Property+Photo'" />
+              <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-bhumi-greenDark text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Verified Property
+              </div>
+              <div class="absolute bottom-3 right-3 bg-bhumi-greenDark/90 text-white text-xs px-2.5 py-0.5 rounded font-medium">
+                RERA Approved
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-1">
+                  <span class="font-serif-title text-2xl font-bold text-bhumi-greenDark">₹82 Lakh</span>
+                  <span class="text-xs text-bhumi-slate font-medium">₹5,774 / sq.ft</span>
+                </div>
+                <h3 class="font-semibold text-base text-bhumi-charcoal">3 BHK Luxury Apartment</h3>
+                <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  Velachery, Chennai, TN
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-bhumi-border/60 flex items-center justify-between text-xs text-bhumi-slate">
+                <span>1,420 sq.ft</span>
+                <span>•</span>
+                <span>East Facing</span>
+                <span>•</span>
+                <span>Ready to Move</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Card 2 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-bhumi-border shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="ECR Villa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/143828/FFFFFF?text=Property+Photo'" />
+              <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-bhumi-greenDark text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Verified Property
+              </div>
+              <div class="absolute bottom-3 right-3 bg-bhumi-greenDark/90 text-white text-xs px-2.5 py-0.5 rounded font-medium">
+                Individual Villa
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-1">
+                  <span class="font-serif-title text-2xl font-bold text-bhumi-greenDark">₹2.45 Cr</span>
+                  <span class="text-xs text-bhumi-slate font-medium">Gated Enclave</span>
+                </div>
+                <h3 class="font-semibold text-base text-bhumi-charcoal">4 BHK Coastal Villa</h3>
+                <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  ECR, Injambakkam, Chennai
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-bhumi-border/60 flex items-center justify-between text-xs text-bhumi-slate">
+                <span>3,100 sq.ft</span>
+                <span>•</span>
+                <span>Private Garden</span>
+                <span>•</span>
+                <span>Sea Breeze</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Card 3 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-bhumi-border shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Bangalore Apartment" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/143828/FFFFFF?text=Property+Photo'" />
+              <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-bhumi-greenDark text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Verified Property
+              </div>
+              <div class="absolute bottom-3 right-3 bg-bhumi-greenDark/90 text-white text-xs px-2.5 py-0.5 rounded font-medium">
+                High Floor
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-1">
+                  <span class="font-serif-title text-2xl font-bold text-bhumi-greenDark">₹1.35 Cr</span>
+                  <span class="text-xs text-bhumi-slate font-medium">₹7,500 / sq.ft</span>
+                </div>
+                <h3 class="font-semibold text-base text-bhumi-charcoal">3 BHK Skyline Residence</h3>
+                <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  Whitefield, Bengaluru, KA
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-bhumi-border/60 flex items-center justify-between text-xs text-bhumi-slate">
+                <span>1,800 sq.ft</span>
+                <span>•</span>
+                <span>Metro 400m</span>
+                <span>•</span>
+                <span>Clubhouse</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Card 4 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-bhumi-border shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="OMR Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/143828/FFFFFF?text=Property+Photo'" />
+              <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-bhumi-greenDark text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Verified Property
+              </div>
+              <div class="absolute bottom-3 right-3 bg-bhumi-greenDark/90 text-white text-xs px-2.5 py-0.5 rounded font-medium">
+                Duplex
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-1">
+                  <span class="font-serif-title text-2xl font-bold text-bhumi-greenDark">₹1.88 Cr</span>
+                  <span class="text-xs text-bhumi-slate font-medium">₹6,836 / sq.ft</span>
+                </div>
+                <h3 class="font-semibold text-base text-bhumi-charcoal">4 BHK Sky Penthouse</h3>
+                <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  Perungudi, OMR, Chennai
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-bhumi-border/60 flex items-center justify-between text-xs text-bhumi-slate">
+                <span>2,750 sq.ft</span>
+                <span>•</span>
+                <span>Private Terrace</span>
+                <span>•</span>
+                <span>IT Corridor</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LAND OPPORTUNITIES SHOWCASE (CRITICAL DIFFERENTIATOR) -->
+      <section class="bg-gradient-to-b from-stone-100 to-bhumi-sand/40 border-y border-bhumi-border py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-bhumi-green text-white text-xs font-semibold uppercase tracking-wider mb-2">
+                <span>The Core Differentiator</span>
+              </div>
+              <h2 class="font-serif-title text-3xl sm:text-5xl font-bold text-bhumi-greenDark">
+                More than property. Discover land.
+              </h2>
+              <p class="text-base text-bhumi-slate mt-2 max-w-2xl">
+                Land parcels, institutional acreage, and fertile farmland with full Patta, FMB sketch, and highway access intelligence.
+              </p>
+            </div>
+            
+            <button onclick="navigateTo('search', 'land')" class="bg-bhumi-green hover:bg-bhumi-greenDark text-white px-5 py-3 rounded-lg text-sm font-semibold flex items-center gap-2 shadow self-start md:self-auto transition">
+              Explore All Land Parcels
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+
+          <!-- Split: 3 Cards + Mini Interactive Map Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Cards list (7 cols) -->
+            <div class="lg:col-span-7 space-y-4">
+              
+              <!-- Land Card 1: Main Highlight that leads to Screen 3 -->
+              <div onclick="navigateTo('land-detail')" class="bg-white rounded-xl p-5 border-2 border-emerald-700/30 hover:border-bhumi-green shadow-sm hover:shadow-md transition cursor-pointer relative group">
+                <div class="absolute top-4 right-4 bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  Verified Patta &amp; FMB
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-5">
+                  <div class="w-full sm:w-44 h-36 rounded-lg overflow-hidden bg-stone-200 relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500&q=80" alt="Industrial Land" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <span class="absolute bottom-2 left-2 bg-bhumi-greenDark/90 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Industrial</span>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-serif-title text-3xl font-bold text-bhumi-greenDark">₹7.8 Cr</span>
+                        <span class="text-xs text-bhumi-slate font-medium bg-bhumi-sand px-2 py-0.5 rounded">₹89.6L / Acre</span>
+                      </div>
+                      <h3 class="font-bold text-lg text-bhumi-charcoal mt-1 group-hover:text-bhumi-green transition">
+                        8.7 Acres Industrial Land
+                      </h3>
+                      <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                        Sriperumbudur Automobile Hub, Tamil Nadu
+                      </p>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-bhumi-border/60 flex flex-wrap items-center gap-3 text-xs text-bhumi-slate">
+                      <span class="font-semibold text-bhumi-greenDark">120 ft Road Frontage</span>
+                      <span>•</span>
+                      <span>60 ft Approach Road</span>
+                      <span>•</span>
+                      <span class="text-emerald-700 font-medium">NH-48 (2.4 km)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Land Card 2 -->
+              <div onclick="navigateTo('search', 'land')" class="bg-white rounded-xl p-5 border border-bhumi-border hover:border-bhumi-green shadow-sm hover:shadow-md transition cursor-pointer relative group">
+                <div class="flex flex-col sm:flex-row gap-5">
+                  <div class="w-full sm:w-44 h-36 rounded-lg overflow-hidden bg-stone-200 relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=500&q=80" alt="Agricultural Land" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <span class="absolute bottom-2 left-2 bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Agricultural</span>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-serif-title text-3xl font-bold text-bhumi-greenDark">₹3.4 Cr</span>
+                        <span class="text-xs text-bhumi-slate font-medium bg-bhumi-sand px-2 py-0.5 rounded">₹28.3L / Acre</span>
+                      </div>
+                      <h3 class="font-bold text-lg text-bhumi-charcoal mt-1 group-hover:text-bhumi-green transition">
+                        12 Acres Coconut &amp; Farmland
+                      </h3>
+                      <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                        Pollachi Foothills, Coimbatore Dist, Tamil Nadu
+                      </p>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-bhumi-border/60 flex flex-wrap items-center gap-3 text-xs text-bhumi-slate">
+                      <span class="font-semibold text-bhumi-greenDark">Canal Irrigation</span>
+                      <span>•</span>
+                      <span>Free Ag Power (EB)</span>
+                      <span>•</span>
+                      <span>Clear Ancestral Title</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Land Card 3 -->
+              <div onclick="navigateTo('search', 'land')" class="bg-white rounded-xl p-5 border border-bhumi-border hover:border-bhumi-green shadow-sm hover:shadow-md transition cursor-pointer relative group">
+                <div class="flex flex-col sm:flex-row gap-5">
+                  <div class="w-full sm:w-44 h-36 rounded-lg overflow-hidden bg-stone-200 relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=500&q=80" alt="Development Land" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <span class="absolute bottom-2 left-2 bg-amber-700 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Development</span>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-serif-title text-3xl font-bold text-bhumi-greenDark">₹5.2 Cr</span>
+                        <span class="text-xs text-bhumi-slate font-medium bg-bhumi-sand px-2 py-0.5 rounded">₹1.15 Cr / Acre</span>
+                      </div>
+                      <h3 class="font-bold text-lg text-bhumi-charcoal mt-1 group-hover:text-bhumi-green transition">
+                        4.5 Acres Plotted Township Land
+                      </h3>
+                      <p class="text-xs text-bhumi-slate flex items-center gap-1 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                        Avinashi Road Extension, Coimbatore, TN
+                      </p>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-bhumi-border/60 flex flex-wrap items-center gap-3 text-xs text-bhumi-slate">
+                      <span class="font-semibold text-bhumi-greenDark">180 ft Frontage</span>
+                      <span>•</span>
+                      <span>DTCP Approval Feasibility Done</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Mini Map Preview (5 cols) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-bhumi-border overflow-hidden shadow-lg sticky top-28">
+              <div class="p-4 border-b border-bhumi-border bg-bhumi-ivory/80 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-bhumi-greenDark">Tamil Nadu &amp; South Corridor GIS</span>
+                </div>
+                <span class="text-[11px] text-bhumi-slate">Live GIS Mock</span>
+              </div>
+              
+              <!-- Stylized Vector Map representation -->
+              <div class="relative h-80 bg-stone-900 overflow-hidden cursor-crosshair group" onclick="navigateTo('search', 'land')">
+                <!-- Satellite texture background -->
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" alt="Map View" class="w-full h-full object-cover opacity-40 mix-blend-luminosity filter contrast-125 brightness-90" />
+                
+                <!-- Overlay Grid & Road vectors -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none stroke-emerald-500/30" stroke-width="1.5">
+                  <path d="M-10,120 Q150,90 280,180 T500,210" fill="none" stroke="#C2A26F" stroke-width="2.5" stroke-dasharray="4,2" />
+                  <path d="M120,-10 L190,350" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.4" />
+                  <path d="M40,240 L340,60" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3" />
+                  <!-- Highlighted Industrial Parcel Polygon -->
+                  <polygon points="170,110 240,95 260,160 185,175" fill="rgba(34, 197, 94, 0.25)" stroke="#10b981" stroke-width="2" class="animate-pulse" />
+                </svg>
+
+                <!-- Custom Price Markers on Map Preview -->
+                <div class="absolute top-[32%] left-[42%] transform -translate-x-1/2 -translate-y-1/2">
+                  <div class="bg-bhumi-greenDark text-white border-2 border-emerald-400 text-[11px] font-bold px-2 py-0.5 rounded shadow-xl flex items-center gap-1 hover:scale-110 transition">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    ₹7.8 Cr (8.7 Ac)
+                  </div>
+                </div>
+
+                <div class="absolute top-[65%] left-[25%] transform -translate-x-1/2 -translate-y-1/2">
+                  <div class="bg-bhumi-charcoal/90 text-white border border-bhumi-gold text-[10px] font-semibold px-2 py-0.5 rounded shadow hover:scale-105 transition">
+                    ₹3.4 Cr (Pollachi)
+                  </div>
+                </div>
+
+                <div class="absolute top-[50%] left-[68%] transform -translate-x-1/2 -translate-y-1/2">
+                  <div class="bg-bhumi-charcoal/90 text-white border border-bhumi-gold text-[10px] font-semibold px-2 py-0.5 rounded shadow hover:scale-105 transition">
+                    ₹5.2 Cr (CBE)
+                  </div>
+                </div>
+
+                <div class="absolute bottom-3 inset-x-3 bg-black/75 backdrop-blur-sm text-white p-3 rounded-lg flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-bold text-emerald-400 block">Sriperumbudur Parcel Highlighted</span>
+                    <span class="text-[10px] text-stone-300">Click to enter interactive split GIS search</span>
+                  </div>
+                  <span class="bg-bhumi-gold text-bhumi-charcoal px-2.5 py-1 rounded font-bold text-[10px] uppercase">Open Map</span>
+                </div>
+              </div>
+
+              <div class="p-4 bg-white text-xs text-bhumi-slate space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-bhumi-charcoal">Spatial Intelligence Verified</span>
+                  <span class="text-emerald-700 font-semibold">100% Survey Boundaries</span>
+                </div>
+                <p class="text-[11px] leading-relaxed">
+                  Every land listing on BHŪMI includes georeferenced FMB coordinates, setback checks, high-tension power line clearances, and approach road width validation.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- REVERSE MARKETPLACE BANNER -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-bhumi-greenDark text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-bhumi-gold/30 shadow-2xl">
+          <!-- Background decoration -->
+          <div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-emerald-900/30 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-3xl">
+            <span class="text-xs uppercase font-bold tracking-widest text-bhumi-gold bg-white/10 px-3 py-1 rounded-full">
+              Reverse Marketplace Engine
+            </span>
+            <h2 class="font-serif-title text-3xl sm:text-5xl font-bold mt-4 leading-tight">
+              Looking for specific Land? <br class="hidden sm:block"/>Let verified sellers come to you.
+            </h2>
+            <p class="text-sm sm:text-base text-stone-300 mt-3 leading-relaxed">
+              Industrial conglomerates, EV manufacturers, and warehousing giants post their specific acquisition mandates on BHŪMI Vista. Over ₹420 Cr worth of verified land requirements are active right now.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button onclick="navigateTo('requirements')" class="bg-bhumi-gold hover:bg-yellow-600 text-bhumi-greenDark font-bold px-6 py-3 rounded-lg text-sm transition shadow-lg active:scale-95">
+                Explore Buyer Requirements →
+              </button>
+              <button onclick="openPostModal('land_req')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-lg text-sm border border-white/30 transition">
+                Post Land Acquisition Mandate
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: SEARCH & INTERACTIVE MAP (SCREEN 2) -->
+    <!-- ========================================== -->
+    <section id="view-search" class="view-panel hidden">
+      <!-- Search Top Bar Filters -->
+      <div class="bg-white border-b border-bhumi-border sticky top-20 z-30 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+          
+          <!-- Mode Switcher: Properties vs Land -->
+          <div class="flex items-center gap-1 bg-bhumi-sand/60 p-1 rounded-xl self-start">
+            <button id="toggle-search-properties" onclick="setSearchMode('properties')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition text-bhumi-slate hover:text-bhumi-charcoal">
+              Properties (420)
+            </button>
+            <button id="toggle-search-land" onclick="setSearchMode('land')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition bg-bhumi-green text-white shadow-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Land Parcels (185)
+            </button>
+          </div>
+
+          <!-- Dynamic Filter Controls -->
+          <div id="filter-controls-container" class="flex flex-wrap items-center gap-2 text-xs">
+            <!-- Populated via JavaScript dynamically for Land vs Properties -->
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-bhumi-slate font-medium">
+            <span id="results-count-label">Showing 185 Land Parcels</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Split Layout: Left Feed & Right Map -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-170px)] min-h-[600px]">
+          
+          <!-- LEFT: Scrollable Listing Cards (5 cols) -->
+          <div id="listings-scroll-container" class="lg:col-span-5 h-full overflow-y-auto pr-1 space-y-4 no-scrollbar">
+            <!-- Listings generated dynamically based on active filter -->
+          </div>
+
+          <!-- RIGHT: Large Interactive Mock Map (7 cols) -->
+          <div class="lg:col-span-7 h-full bg-stone-900 rounded-2xl border border-bhumi-border overflow-hidden relative shadow-lg flex flex-col">
+            
+            <!-- Map Top Overlay: Map Controls -->
+            <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+              <div class="bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-bhumi-border shadow text-xs font-semibold text-bhumi-charcoal flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="map-mode-label">Chennai – Sriperumbudur Corridor</span>
+              </div>
+              <button onclick="showToast('Satellite Layer Switched')" class="bg-white/90 p-1.5 rounded-lg text-xs hover:bg-white text-bhumi-slate shadow">
+                🛰️ Satellite View
+              </button>
+            </div>
+
+            <div class="absolute top-4 right-4 z-20 flex flex-col gap-1.5">
+              <button onclick="showToast('Zoom In')" class="w-8 h-8 rounded-lg bg-white/95 font-bold text-bhumi-charcoal shadow flex items-center justify-center hover:bg-white">+</button>
+              <button onclick="showToast('Zoom Out')" class="w-8 h-8 rounded-lg bg-white/95 font-bold text-bhumi-charcoal shadow flex items-center justify-center hover:bg-white">-</button>
+            </div>
+
+            <!-- Stylized Canvas / Mock Map Background -->
+            <div class="relative w-full h-full bg-[#121915] overflow-hidden select-none">
+              <!-- Visual Satellite & Topo Map Texture -->
+              <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1400&q=80" alt="Satellite Base" class="w-full h-full object-cover opacity-35 mix-blend-luminosity filter brightness-75 contrast-125" />
+
+              <!-- Road Network and Parcel Boundary Overlays -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                <!-- Major Highway Corridor -->
+                <path d="M-50,220 C200,180 400,260 850,210" fill="none" stroke="#C2A26F" stroke-width="4" stroke-opacity="0.8" />
+                <text x="320" y="240" fill="#E8DCC4" font-size="11" font-weight="600" letter-spacing="1">NH-48 BANGALORE HIGHWAY</text>
+
+                <!-- Arterial connecting roads -->
+                <path d="M220,-20 L280,600" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.3" stroke-dasharray="6,4" />
+                <path d="M540,100 L420,550" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.3" stroke-dasharray="6,4" />
+
+                <!-- Highlight Parcel Polygons on Map -->
+                <!-- Sriperumbudur Parcel -->
+                <polygon id="map-poly-1" points="260,170 330,150 360,220 280,240" fill="rgba(34, 197, 94, 0.35)" stroke="#10b981" stroke-width="2.5" class="transition-all duration-300 cursor-pointer" onclick="navigateTo('land-detail')" />
+                <!-- Pollachi Parcel -->
+                <polygon id="map-poly-2" points="120,380 190,360 210,430 140,440" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2" class="cursor-pointer" />
+                <!-- Coimbatore Parcel -->
+                <polygon id="map-poly-3" points="480,290 560,270 590,340 510,350" fill="rgba(59, 130, 246, 0.25)" stroke="#3b82f6" stroke-width="2" class="cursor-pointer" />
+              </svg>
+
+              <!-- INTERACTIVE PINS -->
+              <!-- Pin 1: 8.7 Acres Industrial (Sriperumbudur) -->
+              <div id="pin-1" onclick="navigateTo('land-detail')" onmouseenter="highlightCard('card-land-1')" onmouseleave="unhighlightCard('card-land-1')" class="absolute top-[28%] left-[45%] transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-10 transition-all duration-300 hover:scale-125 group">
+                <div class="bg-bhumi-greenDark text-emerald-300 font-bold px-3 py-1 rounded-full border-2 border-emerald-400 shadow-2xl text-xs flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  ₹7.8 Cr
+                </div>
+                <div class="hidden group-hover:block absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 bg-white text-bhumi-charcoal p-2 rounded shadow-2xl text-[11px] z-30 pointer-events-none">
+                  <p class="font-bold text-bhumi-green">8.7 Acres Industrial</p>
+                  <p class="text-bhumi-slate">Sriperumbudur Hub • 120ft Frontage</p>
+                  <p class="text-emerald-700 font-semibold mt-1">Click to view full Dossier →</p>
+                </div>
+              </div>
+
+              <!-- Pin 2: ₹3.4 Cr (Pollachi) -->
+              <div id="pin-2" onmouseenter="highlightCard('card-land-2')" onmouseleave="unhighlightCard('card-land-2')" class="absolute top-[68%] left-[24%] transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-10 transition-all duration-300 hover:scale-125 group">
+                <div class="bg-bhumi-charcoal/95 text-white font-bold px-2.5 py-0.5 rounded-full border border-bhumi-gold shadow-lg text-xs">
+                  ₹3.4 Cr
+                </div>
+              </div>
+
+              <!-- Pin 3: ₹5.2 Cr (Coimbatore) -->
+              <div id="pin-3" onmouseenter="highlightCard('card-land-3')" onmouseleave="unhighlightCard('card-land-3')" class="absolute top-[52%] left-[72%] transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-10 transition-all duration-300 hover:scale-125 group">
+                <div class="bg-bhumi-charcoal/95 text-white font-bold px-2.5 py-0.5 rounded-full border border-bhumi-gold shadow-lg text-xs">
+                  ₹5.2 Cr
+                </div>
+              </div>
+
+              <!-- Pin 4: ₹1.2 Cr (Residential Plot) -->
+              <div id="pin-4" class="absolute top-[38%] left-[22%] transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-10 hover:scale-125 transition">
+                <div class="bg-white text-bhumi-greenDark font-bold px-2.5 py-0.5 rounded-full border border-bhumi-border shadow text-xs">
+                  ₹1.2 Cr
+                </div>
+              </div>
+
+              <!-- Pin 5: ₹82 Lakh (Velachery) -->
+              <div id="pin-5" class="absolute top-[48%] left-[38%] transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-10 hover:scale-125 transition">
+                <div class="bg-white text-bhumi-greenDark font-bold px-2.5 py-0.5 rounded-full border border-bhumi-border shadow text-xs">
+                  ₹82 Lakh
+                </div>
+              </div>
+
+              <!-- Bottom Map Legend -->
+              <div class="absolute bottom-4 left-4 right-4 bg-bhumi-charcoal/85 backdrop-blur-md border border-white/10 text-white p-3 rounded-xl flex items-center justify-between text-xs">
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded bg-emerald-500/50 border border-emerald-400"></span>
+                    <span class="text-stone-300 text-[11px]">Industrial Corridors</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded bg-amber-500/50 border border-amber-400"></span>
+                    <span class="text-stone-300 text-[11px]">Agricultural Zones</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded bg-blue-500/50 border border-blue-400"></span>
+                    <span class="text-stone-300 text-[11px]">Plotted Townships</span>
+                  </div>
+                </div>
+                <span class="text-stone-400 text-[11px] hidden sm:inline">Survey Data: TN e-Services Sync</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: LAND DETAIL PAGE (SCREEN 3) -->
+    <!-- ========================================== -->
+    <section id="view-land-detail" class="view-panel hidden pb-20">
+      
+      <!-- Breadcrumb Bar -->
+      <div class="bg-bhumi-sand/40 border-b border-bhumi-border py-3 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-bhumi-slate">
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('search', 'land')" class="hover:text-bhumi-green flex items-center gap-1 font-semibold">
+              ← Back to Land Search
+            </button>
+            <span>/</span>
+            <span>Tamil Nadu</span>
+            <span>/</span>
+            <span>Kanchipuram Dist</span>
+            <span>/</span>
+            <span class="text-bhumi-charcoal font-medium">Sriperumbudur Industrial Corridor</span>
+          </div>
+          <span class="font-mono bg-white px-2 py-0.5 rounded border border-bhumi-border text-[11px]">ID: TN-SPB-8702</span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        
+        <!-- Header Title & Price Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-bhumi-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                Industrial General Zone
+              </span>
+              <span class="bg-bhumi-sand text-bhumi-greenDark text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Legal Verification Complete
+              </span>
+              <span class="text-xs text-bhumi-slate font-medium">DTCP Feasible • Single Ownership</span>
+            </div>
+            <h1 class="font-serif-title text-3xl sm:text-5xl font-bold text-bhumi-greenDark">
+              8.7 Acres Prime Industrial Land
+            </h1>
+            <p class="text-sm sm:text-base text-bhumi-slate flex items-center gap-1.5 mt-1">
+              <svg class="w-4 h-4 text-bhumi-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              Sriperumbudur Auto Manufacturing Corridor, NH-48 Access, Tamil Nadu
+            </p>
+          </div>
+
+          <div class="lg:text-right bg-white p-4 rounded-xl border border-bhumi-border shadow-sm">
+            <div class="text-xs text-bhumi-slate font-semibold uppercase tracking-wider">Total Asking Price</div>
+            <div class="font-serif-title text-4xl sm:text-5xl font-bold text-bhumi-greenDark">₹7.80 Cr</div>
+            <div class="text-sm font-semibold text-emerald-700 mt-0.5">₹89.65 Lakh / Acre <span class="text-bhumi-slate font-normal text-xs">(₹2,058 / sq.yd)</span></div>
+          </div>
+        </div>
+
+        <!-- SATELLITE PARCEL VISUALIZATION WITH BOUNDARY HIGHLIGHT -->
+        <div class="mt-8 bg-stone-900 rounded-2xl overflow-hidden border border-bhumi-border shadow-xl relative">
+          
+          <div class="p-3 bg-bhumi-charcoal text-white flex items-center justify-between text-xs px-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-bold tracking-wider uppercase text-[11px]">Georeferenced Parcel Overlay (Survey Nos: 142/1A, 142/1B, 143/2)</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-stone-300">
+              <span>Projection: EPSG 4326</span>
+              <span>•</span>
+              <span class="text-emerald-400 font-mono">12°58'34.2"N 79°56'42.1"E</span>
+            </div>
+          </div>
+
+          <!-- The Satellite View Canvas Simulation -->
+          <div class="relative h-[380px] sm:h-[480px] w-full bg-[#18201a] overflow-hidden">
+            <!-- Satellite Imagery -->
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80" alt="Satellite Parcel View" class="w-full h-full object-cover filter brightness-90 contrast-110" />
+
+            <!-- Boundary SVG Overlay with Dimension Labels -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+              <defs>
+                <pattern id="diagonalHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.3" />
+                </pattern>
+              </defs>
+
+              <!-- Approach Road Vector -->
+              <line x1="50" y1="520" x2="950" y2="440" stroke="#f1f5f9" stroke-width="18" stroke-linecap="round" />
+              <line x1="50" y1="520" x2="950" y2="440" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+              <line x1="50" y1="520" x2="950" y2="440" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="12,8" />
+              <text x="180" y="555" fill="#f8fafc" font-size="14" font-weight="700">60 ft Approach Road (Tar Blacktop)</text>
+
+              <!-- 8.7 Acre Highlighted Boundary Polygon -->
+              <polygon points="280,120 740,80 820,430 260,480" fill="url(#diagonalHatch)" stroke="#10b981" stroke-width="4" stroke-dasharray="8,4" class="animate-pulse" />
+              <polygon points="280,120 740,80 820,430 260,480" fill="rgba(16, 185, 129, 0.22)" />
+
+              <!-- Dimension Annotations -->
+              <!-- Frontage Line -->
+              <line x1="260" y1="480" x2="820" y2="430" stroke="#38bdf8" stroke-width="5" />
+              <text x="490" y="470" fill="#38bdf8" font-size="16" font-weight="bold" text-anchor="middle">← 120 ft Frontage on Main Corridor →</text>
+
+              <!-- Depth dimensions -->
+              <text x="210" y="290" fill="#ffffff" font-size="13" font-weight="bold">Depth: 640 ft</text>
+              <text x="800" y="260" fill="#ffffff" font-size="13" font-weight="bold">Depth: 620 ft</text>
+              <text x="500" y="105" fill="#ffffff" font-size="13" font-weight="bold">Rear: 580 ft</text>
+
+              <!-- High Tension Power Line Tag (Offsite clear) -->
+              <line x1="100" y1="40" x2="900" y2="20" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,4" />
+              <text x="120" y="30" fill="#fda4af" font-size="11">110kV HT Line (Safe clearance > 220m from property boundary)</text>
+            </svg>
+
+            <!-- Floating Spatial Badges -->
+            <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white p-3 rounded-xl border border-white/20 text-xs space-y-1">
+              <div class="font-bold text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Topography: Level Ground (+0.8m above flood datum)
+              </div>
+              <p class="text-stone-300 text-[11px]">Red Gravel Soil • High Bearing Capacity (SBC > 250 kN/m²)</p>
+            </div>
+
+            <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md text-bhumi-charcoal p-3 rounded-xl border border-bhumi-border shadow-xl text-xs">
+              <div class="font-bold text-bhumi-greenDark">360° Drone Survey Available</div>
+              <div class="text-[11px] text-bhumi-slate">Flown on 18 Feb 2026 • Verified By BHŪMI Surveyor</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- MAIN DETAILS CONTENT (Left Specs + Right Sticky Action Sidebar) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-10">
+          
+          <!-- LEFT 8 COLS: Specs, Documents, Location Intelligence -->
+          <div class="lg:col-span-8 space-y-10">
+            
+            <!-- LAND SPECS GRID -->
+            <div>
+              <h2 class="font-serif-title text-2xl font-bold text-bhumi-greenDark mb-4">Parcel Specifications</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Total Area</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">8.70 Acres</span>
+                  <span class="text-xs text-bhumi-slate font-medium">(3,78,972 sq.ft)</span>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Zoning Type</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">Industrial (General)</span>
+                  <span class="text-xs text-emerald-700 font-medium">Red / Orange Allowed</span>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Road Frontage</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">120 Feet</span>
+                  <span class="text-xs text-bhumi-slate font-medium">Direct Highway Feeder</span>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Approach Road</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">60 ft Blacktop</span>
+                  <span class="text-xs text-bhumi-slate font-medium">Double Axle Trailer Fit</span>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Power Supply</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">3-Phase HT Feasible</span>
+                  <span class="text-xs text-bhumi-slate font-medium">TANGEDCO Substation 1.2km</span>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <span class="text-[11px] font-bold uppercase text-bhumi-slate tracking-wider block">Water Table</span>
+                  <span class="text-lg font-bold text-bhumi-charcoal mt-1 block">80–110 ft</span>
+                  <span class="text-xs text-bhumi-slate font-medium">Borewell Potable Output</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PROPERTY DOCUMENTS & LEGAL DUE DILIGENCE -->
+            <div class="bg-white rounded-2xl p-6 border border-bhumi-border shadow-sm">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-bhumi-border">
+                <div>
+                  <h2 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">Property Documents Status</h2>
+                  <p class="text-xs text-bhumi-slate mt-0.5">Dual-layer validation: Platform Legal Cell &amp; Land Revenue Portal</p>
+                </div>
+                <span class="bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold px-3 py-1 rounded-full">
+                  100% Clear Title
+                </span>
+              </div>
+
+              <div class="space-y-3">
+                
+                <!-- Doc 1 -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-bhumi-ivory/60 border border-bhumi-border">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                      ✓
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm text-bhumi-charcoal">Patta / Chitta Passbook</div>
+                      <div class="text-xs text-bhumi-slate">Computerized Patta No. 1842 verified on Tamil Nilam portal</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold bg-bhumi-green text-white px-2 py-0.5 rounded">Verified</span>
+                  </div>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-bhumi-ivory/60 border border-bhumi-border">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                      ✓
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm text-bhumi-charcoal">Encumbrance Certificate (EC) — 32 Years</div>
+                      <div class="text-xs text-bhumi-slate">Zero Nil encumbrance, no mortgage or bank lien recorded</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold bg-bhumi-green text-white px-2 py-0.5 rounded">Verified</span>
+                  </div>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-bhumi-ivory/60 border border-bhumi-border">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                      ✓
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm text-bhumi-charcoal">Field Measurement Book (FMB Sketch)</div>
+                      <div class="text-xs text-bhumi-slate">Survey boundary matches physical stone pegs &amp; digital coordinates</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold bg-bhumi-green text-white px-2 py-0.5 rounded">Verified</span>
+                  </div>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-bhumi-ivory/60 border border-bhumi-border">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
+                      ℹ
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm text-bhumi-charcoal">Conversion / DTCP Feasibility Opinion</div>
+                      <div class="text-xs text-bhumi-slate">NOC application ready for Directorate of Town &amp; Country Planning</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300">Seller Provided</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- LOCATION INTELLIGENCE & MULTIMODAL LOGISTICS -->
+            <div>
+              <h2 class="font-serif-title text-2xl font-bold text-bhumi-greenDark mb-4">Location Intelligence &amp; Logistics</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <div class="text-xs text-bhumi-slate font-medium">NH-48 National Highway</div>
+                  <div class="text-2xl font-bold text-bhumi-greenDark mt-1">2.4 km</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold mt-1">5 min drive via 60ft road</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <div class="text-xs text-bhumi-slate font-medium">SIPCOT Industrial Park</div>
+                  <div class="text-2xl font-bold text-bhumi-greenDark mt-1">4.1 km</div>
+                  <div class="text-[11px] text-bhumi-slate mt-1">Hyundai &amp; Foxconn units</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <div class="text-xs text-bhumi-slate font-medium">Railway Freight Hub</div>
+                  <div class="text-2xl font-bold text-bhumi-greenDark mt-1">11 km</div>
+                  <div class="text-[11px] text-bhumi-slate mt-1">Arakkonam Container Yard</div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-bhumi-border">
+                  <div class="text-xs text-bhumi-slate font-medium">Chennai Intl. Airport</div>
+                  <div class="text-2xl font-bold text-bhumi-greenDark mt-1">37 km</div>
+                  <div class="text-[11px] text-bhumi-slate mt-1">Future Parandur Airport 18km</div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT 4 COLS: STICKY TRANSACTION ACTIONS & SELLER CONTACT -->
+          <div class="lg:col-span-4">
+            <div class="bg-white rounded-2xl border border-bhumi-border p-6 shadow-xl sticky top-24 space-y-6">
+              
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bhumi-slate block">Pricing Summary</span>
+                <div class="flex items-baseline justify-between mt-1">
+                  <span class="font-serif-title text-3xl font-bold text-bhumi-greenDark">₹7,80,00,000</span>
+                  <span class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">Negotiable</span>
+                </div>
+                <p class="text-xs text-bhumi-slate mt-1">Estimated Registration &amp; Stamp Duty: ~₹54.6 Lakhs (TN Guideline)</p>
+              </div>
+
+              <!-- Seller Profile Badge -->
+              <div class="p-3.5 rounded-xl bg-bhumi-sand/50 border border-bhumi-border flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-bhumi-green text-white flex items-center justify-center font-bold text-sm">
+                  VK
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-sm text-bhumi-charcoal">Venkatesh K.</span>
+                    <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded">Direct Owner</span>
+                  </div>
+                  <p class="text-xs text-bhumi-slate">Institutional Landholder • 3 Listings</p>
+                  <p class="text-[10px] text-emerald-700 font-semibold mt-0.5">Identity &amp; Aadhaar Verified</p>
+                </div>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="space-y-3">
+                <button onclick="openLeadModal('Contact Land Specialist')" class="w-full bg-bhumi-green hover:bg-bhumi-greenDark text-white py-3.5 px-4 rounded-xl font-semibold text-sm shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                  <svg class="w-4 h-4 text-bhumi-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  Contact Seller &amp; Legal Desk
+                </button>
+
+                <button onclick="openLeadModal('Schedule Site Visit')" class="w-full bg-white hover:bg-bhumi-sand/50 text-bhumi-greenDark border border-bhumi-green py-3 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  Schedule Drone / On-site Visit
+                </button>
+
+                <button onclick="downloadDossier()" class="w-full bg-bhumi-sand/50 hover:bg-bhumi-sand text-bhumi-charcoal py-2.5 px-4 rounded-xl font-medium text-xs border border-bhumi-border transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-bhumi-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  Download Complete Land Dossier (PDF)
+                </button>
+              </div>
+
+              <div class="pt-3 border-t border-bhumi-border/60 text-center">
+                <span class="text-[11px] text-bhumi-slate">
+                  Escrow &amp; Title Insurance assistance powered by BHŪMI Advisory.
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: LAND ACQUISITION / REVERSE MARKETPLACE (SCREEN 4) -->
+    <!-- ========================================== -->
+    <section id="view-requirements" class="view-panel hidden pb-20">
+      
+      <!-- HERO -->
+      <div class="bg-gradient-to-b from-bhumi-sand/60 to-bhumi-ivory border-b border-bhumi-border py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bhumi-terracotta/10 text-bhumi-terracotta text-xs font-bold uppercase tracking-wider mb-4 border border-bhumi-terracotta/20">
+            ★ Reverse Marketplace
+          </div>
+          <h1 class="font-serif-title text-4xl sm:text-6xl font-bold text-bhumi-greenDark">
+            Looking for Land?
+          </h1>
+          <p class="text-base sm:text-lg text-bhumi-slate mt-3 leading-relaxed">
+            Discover verified land requirements from top industrial developers, renewable energy funds, EV manufacturers, and institutional investors across India.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <button onclick="openPostModal('land_req')" class="bg-bhumi-green hover:bg-bhumi-greenDark text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
+              <svg class="w-4 h-4 text-bhumi-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Post Your Land Requirement
+            </button>
+            <button onclick="showToast('Filter set to Tamil Nadu active requirements')" class="bg-white hover:bg-bhumi-sand/60 text-bhumi-charcoal border border-bhumi-border px-5 py-3.5 rounded-xl font-semibold text-sm transition shadow-sm">
+              Filter by State &amp; Budget
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVERSE MARKETPLACE HOW-IT-WORKS DIAGRAM -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-2xl border border-bhumi-border p-8 shadow-sm">
+          <div class="text-center mb-8">
+            <span class="text-xs uppercase font-bold tracking-widest text-bhumi-gold">Seamless Procurement</span>
+            <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">How the Reverse Land Exchange Works</h3>
+          </div>
+
+          <!-- Flow Chart Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+            
+            <!-- Step 1 -->
+            <div class="bg-bhumi-ivory p-5 rounded-xl border border-bhumi-border text-center flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-bhumi-green text-white font-bold flex items-center justify-center mb-3">1</div>
+              <h4 class="font-bold text-sm text-bhumi-charcoal">Buyer Posts Mandate</h4>
+              <p class="text-xs text-bhumi-slate mt-1.5 leading-relaxed">
+                Corporates or funds define corridor, acreage, power load, and budget per acre.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-bhumi-ivory p-5 rounded-xl border border-bhumi-border text-center flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-bhumi-green text-white font-bold flex items-center justify-center mb-3">2</div>
+              <h4 class="font-bold text-sm text-bhumi-charcoal">AI &amp; GIS Matching</h4>
+              <p class="text-xs text-bhumi-slate mt-1.5 leading-relaxed">
+                BHŪMI matches requirements against mapped unlisted &amp; listed land banks.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-bhumi-ivory p-5 rounded-xl border border-bhumi-border text-center flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-bhumi-green text-white font-bold flex items-center justify-center mb-3">3</div>
+              <h4 class="font-bold text-sm text-bhumi-charcoal">Owners &amp; Brokers Respond</h4>
+              <p class="text-xs text-bhumi-slate mt-1.5 leading-relaxed">
+                Verified patta-holders submit detailed survey parcels directly to the mandate.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-bhumi-ivory p-5 rounded-xl border border-bhumi-border text-center flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-bhumi-green text-white font-bold flex items-center justify-center mb-3">4</div>
+              <h4 class="font-bold text-sm text-bhumi-charcoal">Evaluation &amp; Acquisition</h4>
+              <p class="text-xs text-bhumi-slate mt-1.5 leading-relaxed">
+                Buyer reviews standardized legal dossiers and initiates on-site closing.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE REQUIREMENT CARDS (INSTITUTIONAL FEEL) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-bhumi-greenDark">Active Land Requirements</h2>
+            <p class="text-xs sm:text-sm text-bhumi-slate">Institutional and private capital seeking immediate acquisition</p>
+          </div>
+          <span class="text-xs font-semibold bg-bhumi-sand px-3 py-1 rounded-full text-bhumi-charcoal">
+            4 Live Mandates
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Requirement Card 1 -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-bhumi-border hover:border-bhumi-green transition shadow-sm hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 px-2.5 py-0.5 rounded border border-red-200">
+                  Industrial Land Required
+                </span>
+                <span class="text-xs text-bhumi-slate font-medium">Posted 3 days ago</span>
+              </div>
+
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">
+                Sriperumbudur – Oragadam Belt
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-0.5">Automotive / EV Battery Assembly Facility</p>
+
+              <div class="grid grid-cols-2 gap-3 my-5 py-4 border-y border-bhumi-border/60 text-xs">
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Required Extent</span>
+                  <span class="font-bold text-base text-bhumi-charcoal">20 – 40 Acres</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Max Budget</span>
+                  <span class="font-bold text-base text-emerald-800">Up to ₹1.2 Cr / Acre</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Min. Road Width</span>
+                  <span class="font-semibold text-bhumi-charcoal">60 ft Blacktop</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Power Requirement</span>
+                  <span class="font-semibold text-bhumi-charcoal">5 MVA HT Connection</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-bhumi-slate mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Posted by: <strong class="text-bhumi-charcoal">Verified Tier-1 Auto MNC</strong> (NDA Required)</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="openLeadModal('Respond to Sriperumbudur Requirement')" class="flex-1 bg-bhumi-green hover:bg-bhumi-greenDark text-white py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition">
+                Submit Your Land Proposal
+              </button>
+              <button onclick="showToast('Mandate details bookmarked')" class="p-2.5 rounded-xl border border-bhumi-border text-bhumi-slate hover:bg-bhumi-sand">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Requirement Card 2 -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-bhumi-border hover:border-bhumi-green transition shadow-sm hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded border border-blue-200">
+                  Commercial Development Land
+                </span>
+                <span class="text-xs text-bhumi-slate font-medium">Posted 1 week ago</span>
+              </div>
+
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">
+                OMR IT Corridor, Chennai
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-0.5">Grade-A Tech Park &amp; Mixed-Use Development</p>
+
+              <div class="grid grid-cols-2 gap-3 my-5 py-4 border-y border-bhumi-border/60 text-xs">
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Required Extent</span>
+                  <span class="font-bold text-base text-bhumi-charcoal">5 – 10 Acres</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Total Outlay</span>
+                  <span class="font-bold text-base text-emerald-800">₹50 – ₹80 Cr Total</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Location Preference</span>
+                  <span class="font-semibold text-bhumi-charcoal">Between SRP Tools &amp; Sholinganallur</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Title Requirement</span>
+                  <span class="font-semibold text-bhumi-charcoal">Clear CMDA Feasible Only</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-bhumi-slate mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Posted by: <strong class="text-bhumi-charcoal">National Real Estate REIT Fund</strong></span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="openLeadModal('Respond to OMR Requirement')" class="flex-1 bg-bhumi-green hover:bg-bhumi-greenDark text-white py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition">
+                Submit Your Land Proposal
+              </button>
+              <button onclick="showToast('Mandate details bookmarked')" class="p-2.5 rounded-xl border border-bhumi-border text-bhumi-slate hover:bg-bhumi-sand">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Requirement Card 3 -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-bhumi-border hover:border-bhumi-green transition shadow-sm hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded border border-emerald-200">
+                  Residential Plotted Township
+                </span>
+                <span class="text-xs text-bhumi-slate font-medium">Posted 4 days ago</span>
+              </div>
+
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">
+                Devanahalli Corridor, Bengaluru
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-0.5">Gated Villa Community / Premium Plotted Development</p>
+
+              <div class="grid grid-cols-2 gap-3 my-5 py-4 border-y border-bhumi-border/60 text-xs">
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Required Extent</span>
+                  <span class="font-bold text-base text-bhumi-charcoal">15 – 25 Acres</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Target Budget</span>
+                  <span class="font-bold text-base text-emerald-800">₹2.8 – ₹3.5 Cr / Acre</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Proximity</span>
+                  <span class="font-semibold text-bhumi-charcoal">Within 15km of KIAL Airport</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Conversion</span>
+                  <span class="font-semibold text-bhumi-charcoal">BIAAPA / Yellow Zone Eligible</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-bhumi-slate mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Posted by: <strong class="text-bhumi-charcoal">South India Tier-1 Developer</strong></span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="openLeadModal('Respond to Devanahalli Requirement')" class="flex-1 bg-bhumi-green hover:bg-bhumi-greenDark text-white py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition">
+                Submit Your Land Proposal
+              </button>
+              <button onclick="showToast('Mandate details bookmarked')" class="p-2.5 rounded-xl border border-bhumi-border text-bhumi-slate hover:bg-bhumi-sand">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Requirement Card 4 -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-bhumi-border hover:border-bhumi-green transition shadow-sm hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded border border-amber-200">
+                  Warehousing Logistics Park
+                </span>
+                <span class="text-xs text-bhumi-slate font-medium">Posted yesterday</span>
+              </div>
+
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark">
+                Hosur Border (TN – KA Belt)
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-0.5">Grade-A Fulfillment &amp; Cold Storage Logistics Center</p>
+
+              <div class="grid grid-cols-2 gap-3 my-5 py-4 border-y border-bhumi-border/60 text-xs">
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Required Extent</span>
+                  <span class="font-bold text-base text-bhumi-charcoal">30+ Acres Contiguous</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Target Budget</span>
+                  <span class="font-bold text-base text-emerald-800">₹75L – ₹95L / Acre</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Access</span>
+                  <span class="font-semibold text-bhumi-charcoal">Multi-axle Container Truck Direct</span>
+                </div>
+                <div>
+                  <span class="text-bhumi-slate block text-[11px]">Terrain</span>
+                  <span class="font-semibold text-bhumi-charcoal">Flat Gradient (<2% slope)</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-bhumi-slate mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Posted by: <strong class="text-bhumi-charcoal">Global Logistics &amp; Infra Trust</strong></span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="openLeadModal('Respond to Hosur Requirement')" class="flex-1 bg-bhumi-green hover:bg-bhumi-greenDark text-white py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition">
+                Submit Your Land Proposal
+              </button>
+              <button onclick="showToast('Mandate details bookmarked')" class="p-2.5 rounded-xl border border-bhumi-border text-bhumi-slate hover:bg-bhumi-sand">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: DUE DILIGENCE & REAL ESTATE GUIDANCE (SCREEN 5) -->
+    <!-- ========================================== -->
+    <section id="view-guides" class="view-panel hidden pb-20">
+      
+      <!-- HERO -->
+      <div class="bg-gradient-to-b from-bhumi-sand/50 to-bhumi-ivory border-b border-bhumi-border py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+          <span class="text-xs uppercase font-bold tracking-widest text-bhumi-gold bg-bhumi-green/10 px-3 py-1 rounded-full">
+            Knowledge Engine
+          </span>
+          <h1 class="font-serif-title text-4xl sm:text-6xl font-bold text-bhumi-greenDark mt-3">
+            Understand Before You Invest.
+          </h1>
+          <p class="text-base sm:text-lg text-bhumi-slate mt-3 leading-relaxed">
+            Indian land records, legal paperwork, Patta-Chitta regulations, guideline value nuances, and title verification explained with complete clarity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div class="flex overflow-x-auto gap-2 pb-4 border-b border-bhumi-border no-scrollbar text-xs font-semibold">
+          <button onclick="filterGuides('ALL')" class="guide-filter-btn active bg-bhumi-green text-white px-4 py-2 rounded-full whitespace-nowrap">ALL GUIDES</button>
+          <button onclick="filterGuides('LAND')" class="guide-filter-btn bg-white hover:bg-bhumi-sand text-bhumi-charcoal border border-bhumi-border px-4 py-2 rounded-full whitespace-nowrap">LAND RECORDS</button>
+          <button onclick="filterGuides('LEGAL')" class="guide-filter-btn bg-white hover:bg-bhumi-sand text-bhumi-charcoal border border-bhumi-border px-4 py-2 rounded-full whitespace-nowrap">LEGAL &amp; TITLE</button>
+          <button onclick="filterGuides('REGISTRATION')" class="guide-filter-btn bg-white hover:bg-bhumi-sand text-bhumi-charcoal border border-bhumi-border px-4 py-2 rounded-full whitespace-nowrap">REGISTRATION &amp; TAX</button>
+          <button onclick="filterGuides('INVESTMENT')" class="guide-filter-btn bg-white hover:bg-bhumi-sand text-bhumi-charcoal border border-bhumi-border px-4 py-2 rounded-full whitespace-nowrap">INVESTMENT METRICS</button>
+          <button onclick="filterGuides('HOME LOANS')" class="guide-filter-btn bg-white hover:bg-bhumi-sand text-bhumi-charcoal border border-bhumi-border px-4 py-2 rounded-full whitespace-nowrap">HOME &amp; LAND LOANS</button>
+        </div>
+      </div>
+
+      <!-- GUIDES GRID -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div id="guides-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Guide 1 -->
+          <div onclick="openGuideReader('patta')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="LAND LEGAL">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded">LAND RECORDS</span>
+                <span class="text-bhumi-slate">7 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                What is a Patta &amp; Chitta? Complete Tamil Nadu Land Records Guide
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                Why a registered sale deed is not enough to prove title. How to verify TDR, Natham Patta, and electronic Patta on the AnyROR and e-Services portal.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Read Due Diligence Checklist</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Guide 2 -->
+          <div onclick="openGuideReader('ec')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="LEGAL REGISTRATION">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded">LEGAL DUE DILIGENCE</span>
+                <span class="text-bhumi-slate">5 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                How to Check an Encumbrance Certificate (EC) for 30+ Years
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                A step-by-step breakdown of inspecting Inspector General of Registration (TNREGINET) records, identifying hidden bank hypothecations and court stay orders.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Read Guide &amp; Sample EC</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Guide 3 -->
+          <div onclick="openGuideReader('guideline')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="REGISTRATION INVESTMENT">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded">REGISTRATION</span>
+                <span class="text-bhumi-slate">6 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                Understanding Guideline Value vs Market Value: Avoiding Tax Pitfalls
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                How Section 50C and 56(2)(x) of the Income Tax Act apply when registration value differs from market price. Calculation of stamp duty in South Indian states.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Calculate Tax Exposure</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Guide 4 -->
+          <div onclick="openGuideReader('agri_conversion')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="LAND LEGAL">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded">LAND CONVERSION</span>
+                <span class="text-bhumi-slate">8 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                Documents to Check Before Buying Agricultural Land
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                State ceiling acts, non-farmer purchase restrictions in Karnataka &amp; Maharashtra vs open ownership in Tamil Nadu. Adangal, FMB sketches, and 7/12 extracts.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Read Conversion Process</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Guide 5 -->
+          <div onclick="openGuideReader('rera')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="LEGAL INVESTMENT">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-purple-800 bg-purple-50 px-2.5 py-0.5 rounded">REGULATORY (RERA)</span>
+                <span class="text-bhumi-slate">4 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                Carpet Area vs Super Built-up Area: The Legal RERA Definition
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                How builders quote loading factors of 30-40%. Understanding usable internal dimensions versus common corridors, lifts, and perimeter wall thickness.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Read Measurement Guide</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Guide 6 -->
+          <div onclick="openGuideReader('loans')" class="guide-card bg-white rounded-2xl p-6 border border-bhumi-border hover:border-bhumi-green hover:shadow-lg transition cursor-pointer flex flex-col justify-between group" data-category="HOME LOANS INVESTMENT">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded">FINANCING</span>
+                <span class="text-bhumi-slate">5 min read</span>
+              </div>
+              <h3 class="font-serif-title text-2xl font-bold text-bhumi-greenDark group-hover:text-bhumi-greenLight transition">
+                Financing Land: Plot Loans vs Home Loans Differences
+              </h3>
+              <p class="text-xs text-bhumi-slate mt-2 leading-relaxed">
+                LTV limits (typically 70% for plots vs 80% for ready homes), construction deadlines, interest rate spreads, and tax deduction limitations on raw land.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-bhumi-border/60 flex items-center justify-between text-xs font-semibold text-bhumi-green">
+              <span>Compare Loan Terms</span>
+              <span>→</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: POST LAND / REQUIREMENT INTERACTIVE FORM -->
+  <div id="modal-post" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 border border-bhumi-border shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      
+      <button onclick="closeModals()" class="absolute top-5 right-5 text-bhumi-slate hover:text-bhumi-charcoal p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span id="post-modal-badge" class="text-[10px] font-bold uppercase tracking-wider bg-bhumi-green/10 text-bhumi-green px-2.5 py-1 rounded">
+          Post Listing
+        </span>
+        <h3 id="post-modal-title" class="font-serif-title text-2xl sm:text-3xl font-bold text-bhumi-greenDark mt-2">
+          Post Land Requirement or Property
+        </h3>
+        <p class="text-xs text-bhumi-slate mt-1">Directly connect with pre-screened landholders and capital partners across India.</p>
+      </div>
+
+      <form onsubmit="handlePostSubmit(event)" class="space-y-4 text-xs">
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Intent</label>
+            <select id="form-intent" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none">
+              <option value="buy_req">I am a Buyer (Post Land Requirement)</option>
+              <option value="sell_land">I am an Owner (List Land Parcel)</option>
+              <option value="sell_home">I am an Owner (List Home / Villa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Asset Category</label>
+            <select class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none">
+              <option>Industrial Corridor Land</option>
+              <option>Agricultural / Farm Land</option>
+              <option>Commercial / Plotted Parcel</option>
+              <option>Luxury Villa / Apartment</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Target Location / Corridor</label>
+            <input type="text" placeholder="e.g. Sriperumbudur, OMR, Devanahalli" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" required />
+          </div>
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Extent (Acres or Sq.ft)</label>
+            <input type="text" placeholder="e.g. 10 - 25 Acres" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Indicative Budget (₹ INR)</label>
+            <input type="text" placeholder="e.g. ₹1 Cr / Acre or ₹15 Cr Total" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" required />
+          </div>
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Min. Road Width Required</label>
+            <input type="text" placeholder="e.g. 60 ft approach road" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-bhumi-charcoal mb-1">Key Purpose &amp; Specifications</label>
+          <textarea rows="3" placeholder="Specify manufacturing activity, HT power needed, DTCP layout goals, water availability..." class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Representative Name</label>
+            <input type="text" placeholder="e.g. Rajesh Kumar" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" required />
+          </div>
+          <div>
+            <label class="block font-semibold text-bhumi-charcoal mb-1">Organization / Investor Entity</label>
+            <input type="text" placeholder="e.g. Apex Industrial Parks Pvt Ltd" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory focus:bg-white focus:outline-none" required />
+          </div>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModals()" class="px-4 py-2 rounded-lg border border-bhumi-border text-bhumi-slate hover:bg-bhumi-sand font-medium">Cancel</button>
+          <button type="submit" class="bg-bhumi-green hover:bg-bhumi-greenDark text-white px-6 py-2.5 rounded-lg font-bold shadow-md transition">Publish Mandate</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LEAD CAPTURE & SITE VISIT -->
+  <div id="modal-lead" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-bhumi-border shadow-2xl relative">
+      <button onclick="closeModals()" class="absolute top-4 right-4 text-bhumi-slate hover:text-bhumi-charcoal p-1">
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center font-bold text-xl mb-2">
+          📍
+        </div>
+        <h3 id="lead-modal-title" class="font-serif-title text-2xl font-bold text-bhumi-greenDark">Contact Land Specialist</h3>
+        <p class="text-xs text-bhumi-slate mt-1">Regarding 8.7 Acres Industrial Land (Sriperumbudur Hub)</p>
+      </div>
+
+      <form onsubmit="handleLeadSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Full Name</label>
+          <input type="text" value="Arunachalam S." class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory" required />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Phone Number (+91)</label>
+          <input type="tel" value="+91 98401 23456" class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory" required />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Preferred Time for Call / Site Visit</label>
+          <select class="w-full p-2.5 rounded-lg border border-bhumi-border bg-bhumi-ivory">
+            <option>Today Afternoon (2 PM - 5 PM)</option>
+            <option>Tomorrow Morning (10 AM - 1 PM)</option>
+            <option>Weekend On-Site Inspection</option>
+          </select>
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-bhumi-green hover:bg-bhumi-greenDark text-white py-3 rounded-lg font-bold transition shadow">
+            Confirm &amp; Receive Direct Owner Number
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDITORIAL GUIDE READER DRAWER -->
+  <div id="modal-guide-reader" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-bhumi-border shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeModals()" class="absolute top-5 right-5 text-bhumi-slate hover:text-bhumi-charcoal p-1">
+        ✕
+      </button>
+
+      <span id="reader-category" class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded">
+        LEGAL INTEL
+      </span>
+      <h2 id="reader-title" class="font-serif-title text-2xl sm:text-3xl font-bold text-bhumi-greenDark mt-2">
+        What is a Patta &amp; Chitta? Complete Tamil Nadu Land Records Guide
+      </h2>
+      <div class="text-xs text-bhumi-slate mt-1 pb-4 border-b border-bhumi-border">
+        Verified by Legal Desk • Applicable to Revenue Administration of Tamil Nadu
+      </div>
+
+      <div id="reader-body" class="mt-4 space-y-4 text-xs sm:text-sm text-bhumi-charcoal leading-relaxed">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-bhumi-border flex items-center justify-between">
+        <span class="text-xs text-bhumi-slate">Need an independent title verification?</span>
+        <button onclick="closeModals(); openLeadModal('Title Opinion Service');" class="bg-bhumi-green text-white px-4 py-2 rounded-lg text-xs font-bold">
+          Request Title Verification
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-bhumi-greenDark text-stone-300 text-xs border-t border-bhumi-gold/20 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 pb-12 border-b border-white/10">
+        
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-bhumi-gold text-bhumi-greenDark flex items-center justify-center font-serif-title font-bold text-2xl">
+              भू
+            </div>
+            <div>
+              <span class="font-serif-title text-2xl font-bold tracking-tight text-white">BHŪMI</span>
+              <span class="text-xs uppercase font-bold tracking-widest text-bhumi-gold pl-1.5">Vista</span>
+            </div>
+          </div>
+          <p class="text-stone-400 text-xs leading-relaxed max-w-sm">
+            India's unified land exchange and residential marketplace. Bridging individual homeowners, industrial conglomerates, and verified patta landowners through transparent geospatial data.
+          </p>
+          <div class="text-[11px] text-bhumi-gold font-mono">
+            CIN: U70109TN2026PTC184920 • Regd Office: Chennai &amp; Bengaluru
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Land Categories</h4>
+          <ul class="space-y-2 text-stone-400">
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Industrial Corridors</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Agricultural Land</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">DTCP Plotted Layouts</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Commercial Land Parcels</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Solar &amp; Wind Farm Acreage</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Key Indian Belts</h4>
+          <ul class="space-y-2 text-stone-400">
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Sriperumbudur – Oragadam</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Hosur Electronics Corridor</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Devanahalli Aerospace Park</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">Coimbatore Avinashi Stretch</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('search', 'land')" class="hover:text-bhumi-gold">OMR Chennai IT Expressway</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Due Diligence</h4>
+          <ul class="space-y-2 text-stone-400">
+            <li><a href="javascript:void(0)" onclick="navigateTo('guides')" class="hover:text-bhumi-gold">Patta &amp; Chitta Verification</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('guides')" class="hover:text-bhumi-gold">Encumbrance Certificate Check</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('guides')" class="hover:text-bhumi-gold">Guideline Value Calculator</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('requirements')" class="hover:text-bhumi-gold">Reverse Land Procurement</a></li>
+            <li><a href="javascript:void(0)" onclick="navigateTo('guides')" class="hover:text-bhumi-gold">RERA Compliance Guide</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-400 gap-4">
+        <div>© 2026 BHŪMI Vista Technologies Private Limited. All Rights Reserved.</div>
+        <div class="flex items-center gap-4">
+          <span class="text-stone-300 font-medium">₹ Indian Rupee System</span>
+          <span>•</span>
+          <span>Surveyed via Survey of India Standards</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT STATE ENGINE & INTERACTION LOGIC -->
+  <script>
+    // -------------------------------------------------------------
+    // DATA STORE (Static & Realistic Mock Data)
+    // -------------------------------------------------------------
+    const mockLandListings = [
+      {
+        id: "land-1",
+        title: "8.7 Acres Industrial Land",
+        price: "₹7.8 Cr",
+        unitPrice: "₹89.6L / Acre",
+        location: "Sriperumbudur, Tamil Nadu",
+        extent: "8.7 Acres",
+        type: "Industrial Land",
+        frontage: "120 ft Road Frontage",
+        roadWidth: "60 ft Approach Road",
+        badge: "Verified Patta & FMB",
+        highlight: true,
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "land-2",
+        title: "12 Acres Agricultural Farmland",
+        price: "₹3.4 Cr",
+        unitPrice: "₹28.3L / Acre",
+        location: "Pollachi Foothills, Coimbatore Dist, TN",
+        extent: "12 Acres",
+        type: "Agricultural Land",
+        frontage: "80 ft River Frontage",
+        roadWidth: "30 ft Village Road",
+        badge: "Clear Ancestral Title",
+        highlight: false,
+        image: "https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "land-3",
+        title: "4.5 Acres Plotted Township Land",
+        price: "₹5.2 Cr",
+        unitPrice: "₹1.15 Cr / Acre",
+        location: "Avinashi Road Extn, Coimbatore, TN",
+        extent: "4.5 Acres",
+        type: "Development Land",
+        frontage: "180 ft Frontage",
+        roadWidth: "50 ft MDR Road",
+        badge: "DTCP Feasible",
+        highlight: false,
+        image: "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "land-4",
+        title: "15 Acres Logistics Corridor Land",
+        price: "₹11.2 Cr",
+        unitPrice: "₹74.6L / Acre",
+        location: "Hosur Outer Ring Road, TN-KA",
+        extent: "15 Acres",
+        type: "Industrial Land",
+        frontage: "240 ft Frontage",
+        roadWidth: "80 ft State Highway",
+        badge: "3-Phase Power Ready",
+        highlight: false,
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "land-5",
+        title: "2.8 Acres Mixed-Use Land",
+        price: "₹6.4 Cr",
+        unitPrice: "₹2.28 Cr / Acre",
+        location: "Medavakkam - Mambakkam Rd, Chennai",
+        extent: "2.8 Acres",
+        type: "Development Land",
+        frontage: "110 ft Frontage",
+        roadWidth: "60 ft Main Road",
+        badge: "CMDA Approved Zone",
+        highlight: false,
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const mockPropertyListings = [
+      {
+        id: "prop-1",
+        title: "3 BHK Luxury Apartment",
+        price: "₹82 Lakh",
+        unitPrice: "₹5,774 / sq.ft",
+        location: "Velachery, Chennai, TN",
+        extent: "1,420 sq.ft",
+        type: "Apartment",
+        badge: "Verified Property",
+        features: "East Facing • Covered Car Park",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "prop-2",
+        title: "4 BHK Coastal Villa",
+        price: "₹2.45 Cr",
+        unitPrice: "Gated Enclave",
+        location: "ECR, Injambakkam, Chennai",
+        extent: "3,100 sq.ft",
+        type: "Villa",
+        badge: "Individual Patta",
+        features: "Private Garden • Beach Access",
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "prop-3",
+        title: "3 BHK Highrise Residence",
+        price: "₹1.35 Cr",
+        unitPrice: "₹7,500 / sq.ft",
+        location: "Whitefield, Bengaluru, KA",
+        extent: "1,800 sq.ft",
+        type: "Apartment",
+        badge: "OC Received",
+        features: "14th Floor • 400m from Metro",
+        image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "prop-4",
+        title: "4 BHK Sky Penthouse",
+        price: "₹1.88 Cr",
+        unitPrice: "₹6,836 / sq.ft",
+        location: "Perungudi, OMR, Chennai",
+        extent: "2,750 sq.ft",
+        type: "Penthouse",
+        badge: "CMDA Approved",
+        features: "Private Terrace • 3 Balconies",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const guideArticles = {
+      patta: {
+        category: "LAND RECORDS & REVENUE LAW",
+        title: "What is a Patta & Chitta? Complete Tamil Nadu Land Records Guide",
+        content: `
+          <p>In Tamil Nadu, while a <strong>Sale Deed</strong> proves that a transaction occurred between two parties, the <strong>Patta</strong> is the legal revenue document issued by the Government that proves actual possession and ownership.</p>
+          <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 text-amber-900 font-medium my-3">
+            ⚠️ <em>Critical Buyer Rule:</em> Never purchase land solely on a registered sale deed without ensuring the seller's name is registered in the computerized 'AnyROR / AnyPatta' database.
+          </div>
+          <h4 class="font-bold text-bhumi-greenDark text-base mt-4">Types of Patta in Tamil Nadu:</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li><strong>Individual Patta:</strong> The entire survey parcel or sub-division is held by a single title holder.</li>
+            <li><strong>Joint Patta (Kootu Patta):</strong> Multiple co-owners exist on the same survey number. Requires an explicit partition deed to alienate a specific physical portion.</li>
+            <li><strong>Gram Natham Patta:</strong> Granted for residential habitation within traditional village boundaries. Cannot be converted to industrial without reclassification.</li>
+          </ul>
+          <h4 class="font-bold text-bhumi-greenDark text-base mt-4">How to Verify Online:</h4>
+          <p>Access the official <em>eservices.tn.gov.in</em> portal, select district, taluk, village, and enter the Survey / Sub-division number to verify whether the seller's name exactly matches the government record.</p>
+        `
+      },
+      ec: {
+        category: "LEGAL TITLE DUE DILIGENCE",
+        title: "How to Check an Encumbrance Certificate (EC) for 30+ Years",
+        content: `
+          <p>An Encumbrance Certificate (EC) is evidence that the property in question is free from any monetary or legal encumbrances, such as unpaid mortgages or court attachments.</p>
+          <h4 class="font-bold text-bhumi-greenDark text-base mt-3">Why 30 Years?</h4>
+          <p>Under the Indian Limitation Act and Hindu Succession Act, inheritance disputes and unpartitioned coparcenary claims can be raised across three generations. A 30-year search ensures that all historical transfers, gift deeds, partitions, and power of attorney (PoA) sales are accounted for.</p>
+          <h4 class="font-bold text-bhumi-greenDark text-base mt-3">What to Look for on TNREGINET:</h4>
+          <p>Ensure that the search yields no 'Nil' false positives. If the survey number underwent a sub-division (e.g. Survey 42 became 42/1 and 42/2), an EC must be searched for both the parent survey and the new sub-division numbers.</p>
+        `
+      },
+      guideline: {
+        category: "REGISTRATION & TAXATION",
+        title: "Understanding Guideline Value vs Market Value: Avoiding Tax Pitfalls",
+        content: `
+          <p><strong>Guideline Value</strong> (also termed Circle Rate or Ready Reckoner Rate) is the minimum value determined by the State Government for calculating stamp duty and registration fees.</p>
+          <p class="mt-2"><strong>Market Value</strong> is the actual negotiated commercial transaction price between a willing buyer and a willing seller.</p>
+          <h4 class="font-bold text-bhumi-greenDark text-base mt-3">Tax Trap Under Section 50C & 56(2)(x):</h4>
+          <p>If a property is registered at a price lower than the government guideline value, the difference is taxed as 'Income from Other Sources' in the hands of the buyer, while the seller is deemed to have received the higher guideline value for capital gains calculation!</p>
+          <p class="mt-2">In the Tamil Nadu 2024 revision, guideline values across highway belts (NH-48, OMR, GST) were adjusted upward to match commercial reality, so buyers should calculate stamp duty accordingly.</p>
+        `
+      },
+      agri_conversion: {
+        category: "LAND ACQUISITION",
+        title: "Documents to Check Before Buying Agricultural Land",
+        content: `
+          <p>Purchasing agricultural land in South India requires state-specific legal scrutiny:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-2">
+            <li><strong>Tamil Nadu:</strong> Any Indian citizen can buy agricultural land without needing farmer status. However, conversion to non-agricultural status requires DTCP and local panchayat NOC.</li>
+            <li><strong>Karnataka:</strong> Recent amendments have relaxed Section 79 A&B, but verification of land tenure (Inam land, PTCL Act claims) remains mandatory.</li>
+            <li><strong>Mandatory Documents:</strong> Patta/Chitta, 10-1/Adangal (showing current crops and water source), FMB (Field Measurement Book sketch showing accurate boundary lines), and Village Map showing permanent public cart-tracks (Vandi Paathai).</li>
+          </ul>
+        `
+      },
+      rera: {
+        category: "REGULATORY COMPLIANCE",
+        title: "Carpet Area vs Super Built-up Area: The Legal RERA Definition",
+        content: `
+          <p>Under the Real Estate (Regulation and Development) Act (RERA), builders are legally mandated to quote and sell properties based purely on <strong>Net Usable Carpet Area</strong>.</p>
+          <p class="mt-2">Carpet area means the net usable floor area of an apartment, excluding the area covered by the external walls, areas under services shafts, exclusive balcony or verandah area, and exclusive open terrace area, but includes the area covered by the internal partition walls of the apartment.</p>
+        `
+      },
+      loans: {
+        category: "FINANCIAL PLANNING",
+        title: "Financing Land: Plot Loans vs Home Loans Differences",
+        content: `
+          <p>Financing vacant land differs significantly from residential constructed property:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-2">
+            <li><strong>Lower Loan-to-Value (LTV):</strong> Banks typically lend 65% to 70% of the guideline/market value for land, compared to up to 80-85% for built apartments.</li>
+            <li><strong>Construction Mandate:</strong> Most commercial banks (SBI, HDFC) mandate that construction of a dwelling unit must begin within 3 to 5 years of loan disbursal.</li>
+            <li><strong>Tax Benefits:</strong> Unlike home loans, there is no tax deduction under Section 80C or Section 24 for vacant land unless construction is completed.</li>
+          </ul>
+        `
+      }
+    };
+
+    // -------------------------------------------------------------
+    // NAVIGATION & VIEW SWITCHING
+    // -------------------------------------------------------------
+    let currentView = 'home';
+    let currentSearchMode = 'land'; // 'properties' or 'land'
+
+    function navigateTo(viewId, subParam = null) {
+      currentView = viewId;
+
+      // Hide all panels
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+      });
+
+      // Reset desktop nav items
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('text-bhumi-green', 'bg-bhumi-sand/70', 'font-semibold');
+        btn.classList.add('text-bhumi-slate');
+      });
+
+      // Target panel
+      const targetPanel = document.getElementById(`view-${viewId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+        targetPanel.classList.add('block');
+      }
+
+      // Highlight active header link
+      if (viewId === 'home') {
+        const homeNav = document.getElementById('nav-home');
+        if (homeNav) homeNav.classList.add('text-bhumi-green', 'bg-bhumi-sand/70', 'font-semibold');
+      } else if (viewId === 'search') {
+        if (subParam === 'properties') {
+          const buyNav = document.getElementById('nav-buy');
+          if (buyNav) buyNav.classList.add('text-bhumi-green', 'bg-bhumi-sand/70', 'font-semibold');
+          setSearchMode('properties');
+        } else {
+          setSearchMode('land');
+        }
+      } else if (viewId === 'requirements') {
+        const reqNav = document.getElementById('nav-requirements');
+        if (reqNav) reqNav.classList.add('text-bhumi-green', 'bg-bhumi-sand/70', 'font-semibold');
+      } else if (viewId === 'guides') {
+        const guideNav = document.getElementById('nav-guides');
+        if (guideNav) guideNav.classList.add('text-bhumi-green', 'bg-bhumi-sand/70', 'font-semibold');
+      }
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------
+    // SEARCH & FILTER ENGINE
+    // -------------------------------------------------------------
+    function switchSearchTab(button, tabName) {
+      document.querySelectorAll('.hero-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-b-2', 'border-bhumi-green', 'text-bhumi-green', 'font-semibold');
+        btn.classList.add('text-bhumi-slate');
+      });
+      button.classList.add('active', 'border-b-2', 'border-bhumi-green', 'text-bhumi-green', 'font-semibold');
+      button.classList.remove('text-bhumi-slate');
+
+      const assetSelect = document.getElementById('hero-asset-type');
+      if (tabName === 'LAND') {
+        assetSelect.value = 'industrial_land';
+      } else if (tabName === 'BUY' || tabName === 'RENT') {
+        assetSelect.value = 'apartment';
+      }
+    }
+
+    function setQuickSearch(corridor) {
+      document.getElementById('hero-search-input').value = corridor;
+      showToast(`Filter set to: ${corridor}`);
+      setTimeout(() => {
+        navigateTo('search', 'land');
+      }, 300);
+    }
+
+    function handleHeroSearch() {
+      const query = document.getElementById('hero-search-input').value;
+      const type = document.getElementById('hero-asset-type').value;
+      showToast(`Searching for: ${query}`);
+      if (type.includes('land')) {
+        navigateTo('search', 'land');
+      } else {
+        navigateTo('search', 'properties');
+      }
+    }
+
+    function setSearchMode(mode) {
+      currentSearchMode = mode;
+      const propToggle = document.getElementById('toggle-search-properties');
+      const landToggle = document.getElementById('toggle-search-land');
+      const filterContainer = document.getElementById('filter-controls-container');
+      const countLabel = document.getElementById('results-count-label');
+      const mapLabel = document.getElementById('map-mode-label');
+
+      if (mode === 'land') {
+        landToggle.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition bg-bhumi-green text-white shadow-sm flex items-center gap-1.5';
+        propToggle.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition text-bhumi-slate hover:text-bhumi-charcoal';
+        countLabel.innerText = "Showing 185 Land Parcels";
+        mapLabel.innerText = "Active: Sriperumbudur – Oragadam Land Corridor";
+
+        // Render Land-Specific Filters
+        filterContainer.innerHTML = `
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Land Type: All Types</option>
+            <option selected>Industrial Land</option>
+            <option>Agricultural Farmland</option>
+            <option>Development Land</option>
+          </select>
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Area: 5 - 50 Acres</option>
+            <option>Under 5 Acres</option>
+            <option>50+ Acres (Mega)</option>
+          </select>
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Price / Acre: Any</option>
+            <option>Under ₹50L / Acre</option>
+            <option>₹50L - ₹1.5 Cr / Acre</option>
+            <option>₹1.5 Cr+ / Acre</option>
+          </select>
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Road Width: 40ft+</option>
+            <option>Road Width: 60ft+ (Heavy Truck)</option>
+            <option>100ft+ Highway Frontage</option>
+          </select>
+        `;
+        renderListings(mockLandListings, true);
+      } else {
+        propToggle.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition bg-bhumi-green text-white shadow-sm flex items-center gap-1.5';
+        landToggle.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition text-bhumi-slate hover:text-bhumi-charcoal';
+        countLabel.innerText = "Showing 420 Constructed Properties";
+        mapLabel.innerText = "Active: Chennai Urban & Suburban Enclaves";
+
+        // Render Property-Specific Filters
+        filterContainer.innerHTML = `
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Type: Apartments & Villas</option>
+            <option>Apartments Only</option>
+            <option>Independent Villas</option>
+          </select>
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>BHK: 2, 3, 4+ BHK</option>
+            <option>3 BHK Only</option>
+            <option>4 BHK & Penthouses</option>
+          </select>
+          <select class="p-2 rounded-lg border border-bhumi-border bg-white text-xs font-medium focus:outline-none">
+            <option>Budget: ₹60L - ₹3 Cr</option>
+            <option>Under ₹1 Cr</option>
+            <option>₹1 Cr - ₹2.5 Cr</option>
+          </select>
+        `;
+        renderListings(mockPropertyListings, false);
+      }
+    }
+
+    function renderListings(items, isLand) {
+      const container = document.getElementById('listings-scroll-container');
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `card-${item.id}`;
+        card.className = `bg-white rounded-xl p-4 border transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md ${
+          item.highlight ? 'border-2 border-emerald-600 bg-emerald-50/10' : 'border-bhumi-border hover:border-bhumi-green'
+        }`;
+
+        card.onclick = () => {
+          if (isLand && item.id === 'land-1') {
+            navigateTo('land-detail');
+          } else {
+            showToast(`Viewing details for ${item.title}`);
+          }
+        };
+
+        if (isLand) {
+          card.innerHTML = `
+            <div class="flex gap-4">
+              <div class="w-32 h-28 rounded-lg overflow-hidden bg-stone-200 shrink-0 relative">
+                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1 left-1 bg-bhumi-greenDark/90 text-white text-[9px] font-bold px-1.5 py-0.2 rounded">${item.extent}</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif-title text-xl font-bold text-bhumi-greenDark">${item.price}</span>
+                    <span class="text-[11px] text-emerald-800 font-bold bg-emerald-100 px-1.5 py-0.2 rounded">${item.unitPrice}</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-bhumi-charcoal mt-0.5 line-clamp-1">${item.title}</h4>
+                  <p class="text-[11px] text-bhumi-slate truncate">${item.location}</p>
+                </div>
+                <div class="mt-2 pt-2 border-t border-bhumi-border/60 flex items-center justify-between text-[10px] text-bhumi-slate">
+                  <span class="font-medium text-bhumi-greenDark">${item.frontage}</span>
+                  <span>•</span>
+                  <span>${item.roadWidth}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex gap-4">
+              <div class="w-32 h-28 rounded-lg overflow-hidden bg-stone-200 shrink-0 relative">
+                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1 left-1 bg-bhumi-greenDark/90 text-white text-[9px] font-bold px-1.5 py-0.2 rounded">${item.extent}</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif-title text-xl font-bold text-bhumi-greenDark">${item.price}</span>
+                    <span class="text-[11px] text-bhumi-slate font-medium">${item.unitPrice}</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-bhumi-charcoal mt-0.5 line-clamp-1">${item.title}</h4>
+                  <p class="text-[11px] text-bhumi-slate truncate">${item.location}</p>
+                </div>
+                <div class="mt-2 pt-2 border-t border-bhumi-border/60 flex items-center justify-between text-[10px] text-bhumi-slate">
+                  <span>${item.badge}</span>
+                  <span>•</span>
+                  <span>${item.features}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // Interactive Hover between Map Pins and Cards
+    function highlightCard(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.add('ring-2', 'ring-bhumi-green', 'bg-emerald-50/30');
+      }
+    }
+
+    function unhighlightCard(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.remove('ring-2', 'ring-bhumi-green', 'bg-emerald-50/30');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // MODALS & FORMS
+    // -------------------------------------------------------------
+    function openPostModal(defaultType = 'post') {
+      const modal = document.getElementById('modal-post');
+      const title = document.getElementById('post-modal-title');
+      const badge = document.getElementById('post-modal-badge');
+      const intentSelect = document.getElementById('form-intent');
+
+      if (defaultType === 'land_req') {
+        title.innerText = "Post Institutional Land Requirement";
+        badge.innerText = "Reverse Mandate";
+        intentSelect.value = "buy_req";
+      } else {
+        title.innerText = "Post Land Parcel or Property";
+        badge.innerText = "Seller Listing";
+        intentSelect.value = "sell_land";
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openLeadModal(titleContext) {
+      const modal = document.getElementById('modal-lead');
+      document.getElementById('lead-modal-title').innerText = titleContext;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openGuideReader(articleKey) {
+      const article = guideArticles[articleKey];
+      if (!article) return;
+      document.getElementById('reader-category').innerText = article.category;
+      document.getElementById('reader-title').innerText = article.title;
+      document.getElementById('reader-body').innerHTML = article.content;
+
+      const modal = document.getElementById('modal-guide-reader');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModals() {
+      document.querySelectorAll('#modal-post, #modal-lead, #modal-guide-reader').forEach(modal => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    }
+
+    function handlePostSubmit(e) {
+      e.preventDefault();
+      closeModals();
+      showToast('Mandate Published! Matching algorithms are finding qualified landowners.');
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      closeModals();
+      showToast('Request Registered. Lead Specialist will call within 15 minutes.');
+    }
+
+    function downloadDossier() {
+      showToast('Downloading Dossier: TN-SPB-8702 (Survey, Patta, EC, High-Res Map).pdf');
+    }
+
+    // -------------------------------------------------------------
+    // GUIDES FILTERING
+    // -------------------------------------------------------------
+    function filterGuides(category) {
+      document.querySelectorAll('.guide-filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-bhumi-green', 'text-white');
+        btn.classList.add('bg-white', 'text-bhumi-charcoal');
+      });
+      event.target.classList.add('active', 'bg-bhumi-green', 'text-white');
+      event.target.classList.remove('bg-white', 'text-bhumi-charcoal');
+
+      const cards = document.querySelectorAll('.guide-card');
+      cards.forEach(card => {
+        const cats = card.getAttribute('data-category');
+        if (category === 'ALL' || cats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // TOAST NOTIFIER
+    // -------------------------------------------------------------
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    // -------------------------------------------------------------
+    // INITIALIZATION
+    // -------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default to Land Search mode pre-warmed
+      setSearchMode('land');
+    });
+  </script>
+</body>
+</html>
